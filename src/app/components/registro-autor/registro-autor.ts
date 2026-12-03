@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -11,7 +11,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CommonModule } from '@angular/common';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AutorService } from '../../services/autor-service';
 import { Pais } from '../../models/pais';
 import { Datacatalogo } from '../../models/datacatalogo';
@@ -63,6 +63,8 @@ export class RegistroAutor implements OnInit {
   lstPaises: any[] = [];
   lstGrados: any[] = [];
 
+  isSubmitting = signal(false);
+
   ngOnInit(): void {
     this.initForm();
   }
@@ -71,12 +73,50 @@ export class RegistroAutor implements OnInit {
 
     // Inicializa el formulario con los controles y sus validaciones
     this.forms = new FormGroup<AutorFormControls>({
-        nombres: new FormControl('', { nonNullable: true }),
-        apellidos: new FormControl('', { nonNullable: true }),
-        fechaNacimiento: new FormControl(null),
-        telefono: new FormControl('', { nonNullable: true }),
-        pais: new FormControl('', { nonNullable: true }),
-        grado: new FormControl('', { nonNullable: true }),
+        nombres: new FormControl('', { 
+          nonNullable: true ,
+          validators: [ 
+            Validators.required,
+            Validators.minLength(3),
+            Validators.maxLength(50)
+          ]
+        }),
+        apellidos: new FormControl('', { 
+          nonNullable: true ,
+          validators: [ 
+            Validators.required,
+            Validators.minLength(3),
+            Validators.maxLength(50)
+          ]
+        }),
+        fechaNacimiento: new FormControl<Date | null>(null, {
+          validators: [
+            Validators.required,
+            Validators.min(new Date(1900, 0, 1).getTime()),
+            Validators.max(new Date().getTime())
+          ]
+        }),
+        telefono: new FormControl('', { 
+          nonNullable: true ,
+          validators: [ 
+            Validators.required,
+            Validators.minLength(9),
+            Validators.maxLength(9),
+            Validators.pattern(/^[9][0-9]+$/)
+          ]
+        }),
+        pais: new FormControl('', { 
+          nonNullable: true,
+          validators: [
+            Validators.required
+          ]
+         }),
+        grado: new FormControl('', { 
+          nonNullable: true ,
+          validators: [
+            Validators.required
+          ]
+         }),
     });
 
     // Carga la lista de paises y grados desde el servicio
@@ -91,8 +131,26 @@ export class RegistroAutor implements OnInit {
 
   }
 
+  getError(controlName: keyof AutorFormControls): string {
+    const ctrl = this.forms.get(controlName);
+    if (!ctrl || !ctrl.errors || !ctrl.touched) return '';
+    if (ctrl.hasError('required')) return 'Este campo es obligatorio';
+    if (ctrl.hasError('minlength')) return `Mínimo ${ctrl.errors['minlength'].requiredLength} caracteres`;
+    if (ctrl.hasError('maxlength')) return `Máximo ${ctrl.errors['maxlength'].requiredLength} caracteres`;
+    if (ctrl.hasError('min')) return `El valor mínimo es ${ctrl.errors['min'].min}`;
+    if (ctrl.hasError('max')) return `El valor máximo es ${ctrl.errors['max'].max}`;
+    if (ctrl.hasError('fechaFutura')) return 'La fecha no puede ser futura';
+    if (controlName === 'telefono' && ctrl.hasError('pattern')) 
+      return 'El teléfono debe empezar con 9 y tener 9 dígitos';
+    return '';
+  }
+
 
   registrar() {
+    if (this.forms.invalid || this.isSubmitting()) {
+      this.forms.markAllAsTouched();
+      return;
+    }
 
     const raw = this.forms.getRawValue();
     const datos: Autor = {

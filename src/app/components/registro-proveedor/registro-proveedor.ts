@@ -1,5 +1,5 @@
 
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -10,7 +10,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CommonModule } from '@angular/common';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { ProveedorService } from '../../services/proveedor-service';
 import { Pais } from '../../models/pais';
@@ -46,6 +46,7 @@ interface ProveedorFormControls {
   templateUrl: './registro-proveedor.html',
 })
 export class RegistroProveedor implements OnInit {
+
     //El formulario de registro de proveedor
     forms!: FormGroup<ProveedorFormControls>;
 
@@ -57,6 +58,8 @@ export class RegistroProveedor implements OnInit {
     lstPaises: Pais[] = [];
     lstTipos: Datacatalogo[] = [];
 
+    isSubmitting = signal(false);
+
     ngOnInit(): void {
       this.initForm();
 
@@ -66,10 +69,35 @@ export class RegistroProveedor implements OnInit {
 
     // Inicializa el formulario de proveedor
     this.forms = new FormGroup<ProveedorFormControls>({
-      nombre: new FormControl('', { nonNullable: true }),
-      dni: new FormControl('', { nonNullable: true }),
-      pais: new FormControl('', { nonNullable: true }),
-      tipo: new FormControl('', { nonNullable: true }),
+      nombre: new FormControl('', { 
+        nonNullable: true,
+        validators: [ 
+            Validators.required,
+            Validators.minLength(3),
+            Validators.maxLength(50)
+          ]
+      }),
+      dni: new FormControl('', { 
+        nonNullable: true,
+        validators: [ 
+            Validators.required,
+            Validators.minLength(8),
+            Validators.maxLength(8),
+            Validators.pattern(/^[0-9]{8}$/)
+          ]
+       }),
+      pais: new FormControl('', { 
+        nonNullable: true,
+        validators: [
+            Validators.required
+          ]
+       }),
+      tipo: new FormControl('', { 
+        nonNullable: true,
+        validators: [
+            Validators.required
+          ]
+       }),
     });
 
     // Carga la lista de países y tipos desde el servicio
@@ -83,8 +111,26 @@ export class RegistroProveedor implements OnInit {
 
   }
 
+  getError(controlName: keyof ProveedorFormControls): string {
+    const ctrl = this.forms.get(controlName);
+    if (!ctrl || !ctrl.errors || !ctrl.touched) return '';
+    if (ctrl.hasError('required')) return 'Este campo es obligatorio';
+    if (ctrl.hasError('minlength')) return `Mínimo ${ctrl.errors['minlength'].requiredLength} caracteres`;
+    if (ctrl.hasError('maxlength')) return `Máximo ${ctrl.errors['maxlength'].requiredLength} caracteres`;
+    if (ctrl.hasError('min')) return `El valor mínimo es ${ctrl.errors['min'].min}`;
+    if (ctrl.hasError('max')) return `El valor máximo es ${ctrl.errors['max'].max}`;
+    if (ctrl.hasError('fechaFutura')) return 'La fecha no puede ser futura';
+    if (controlName === 'dni' && ctrl.hasError('pattern')) 
+      return 'El dni debe tener 8 dígitos';
+    return '';
+  }
+
 
   registrar() {
+    if (this.forms.invalid || this.isSubmitting()) {
+      this.forms.markAllAsTouched();
+      return;
+    }
 
     const raw = this.forms.getRawValue();
 

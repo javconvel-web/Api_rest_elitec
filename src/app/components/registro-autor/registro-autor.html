@@ -12,22 +12,40 @@
         
         <mat-form-field appearance="fill">
             <mat-label>Nombre</mat-label>
-            <input matInput formControlName="nombres" required>
+            <input matInput formControlName="nombres" required maxlength="50">
+            <mat-icon matSuffix aria-hidden="true">person</mat-icon>
+            @if (getError('nombres')) {
+                <mat-error>{{ getError('nombres') }}</mat-error>
+            }
         </mat-form-field>
 
         <mat-form-field appearance="fill">
             <mat-label>Apellido</mat-label>
-            <input matInput formControlName="apellidos" required>
+            <input matInput formControlName="apellidos" required maxlength="50" >
+            <mat-icon matSuffix aria-hidden="true">person</mat-icon>
+            @if (getError('apellidos')) {
+                <mat-error>{{ getError('apellidos') }}</mat-error>
+            }
         </mat-form-field>
 
         <mat-form-field appearance="fill">
             <mat-label>Fecha de Nacimiento</mat-label>
-            <input matInput type="date" formControlName="fechaNacimiento"  />
+            <input matInput [matDatepicker]="picker" formControlName="fechaNacimiento"  />
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+
+            @if (getError('fechaNacimiento')) {
+                <mat-error>{{ getError('fechaNacimiento') }}</mat-error>
+            }
         </mat-form-field>
 
         <mat-form-field appearance="fill">
             <mat-label>Teléfono</mat-label>
-            <input matInput formControlName="telefono" required>
+            <input matInput formControlName="telefono" required maxlength="9" >
+            <mat-icon matSuffix aria-hidden="true">phone</mat-icon>     
+            @if (getError('telefono')) {
+                <mat-error>{{ getError('telefono') }}</mat-error>
+            }
         </mat-form-field>
 
         <mat-form-field appearance="fill">
@@ -37,19 +55,25 @@
                     {{ op.nombre }}
                 </mat-option>
             </mat-select>
+            @if (getError('pais')) {
+                <mat-error>{{ getError('pais') }}</mat-error>
+            }
         </mat-form-field>
 
-                <mat-form-field appearance="fill">
+        <mat-form-field appearance="fill">
             <mat-label>Grado</mat-label>
             <mat-select formControlName="grado">
                 <mat-option *ngFor="let op of lstGrados" [value]="op.idDataCatalogo">
                     {{ op.descripcion }}
                 </mat-option>
             </mat-select>
+            @if (getError('grado')) {
+                <mat-error>{{ getError('grado') }}</mat-error>
+            }
         </mat-form-field>
 
           <div class="grid-full form-actions">
-                <button mat-raised-button color="primary" type="submit">
+                <button mat-raised-button color="primary" type="submit" [disabled]="forms.invalid || isSubmitting()">
                     <mat-icon>save</mat-icon>
                     <span>Registrar Autor</span>
                 </button>

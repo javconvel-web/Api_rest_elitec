@@ -1,4 +1,3 @@
-
 <div class="container">
 
     <mat-toolbar color="primary">
@@ -12,12 +11,20 @@
 
         <mat-form-field appearance="fill">
             <mat-label>Nombre</mat-label>
-            <input matInput formControlName="nombre" required>
+            <input matInput formControlName="nombre" required maxlength="50">
+            <mat-icon matSuffix aria-hidden="true">person</mat-icon>
+            @if (getError('nombre')) {
+                <mat-error>{{ getError('nombre') }}</mat-error>
+            }
         </mat-form-field>
 
         <mat-form-field appearance="fill">
             <mat-label>DNI</mat-label>
-            <input matInput formControlName="dni" required>
+            <input matInput formControlName="dni" required maxlength="8">
+            <mat-icon matSuffix aria-hidden="true">badge</mat-icon>
+             @if (getError('dni')) {
+                <mat-error>{{ getError('dni') }}</mat-error>
+            }
         </mat-form-field>
 
         <mat-form-field appearance="fill">
@@ -27,6 +34,9 @@
                     {{ op.nombre }}
                 </mat-option>
             </mat-select>
+            @if (getError('pais')) {
+                <mat-error>{{ getError('pais') }}</mat-error>
+            }
         </mat-form-field>
 
         <mat-form-field appearance="fill">
@@ -36,6 +46,9 @@
                     {{ op.descripcion }}
                 </mat-option>
             </mat-select>
+            @if (getError('tipo')) {
+                <mat-error>{{ getError('tipo') }}</mat-error>
+            }
         </mat-form-field>
 
         <div class="grid-full form-actions">
