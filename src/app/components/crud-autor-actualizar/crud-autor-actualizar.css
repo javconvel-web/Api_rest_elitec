@@ -1,0 +1,32 @@
+
+mat-dialog-content {
+  padding: 20px 24px;
+  min-width: 450px;
+}
+
+h2 {
+  font-weight: bold;
+  text-align: center;
+  color: #333;
+  padding-top: 10px;
+}
+
+.w-100 {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+mat-dialog-actions {
+  padding: 15px 24px;
+  gap: 10px;
+}
+
+button {
+  min-width: 100px;
+}
+
+@media (max-width: 600px) {
+  mat-dialog-content {
+    min-width: auto;
+  }
+}

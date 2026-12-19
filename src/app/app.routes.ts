@@ -7,6 +7,8 @@ import { ListaUsuario } from './components/lista-usuario/lista-usuario';
 import { ListaUsuarioDetalle } from './components/lista-usuario-detalle/lista-usuario-detalle';
 import { RegistroAutor } from './components/registro-autor/registro-autor';
 import { RegistroProveedor } from './components/registro-proveedor/registro-proveedor';
+import { CrudRevista } from './components/crud-revista/crud-revista';
+import { CrudAutorComponent } from './components/crud-autor/crud-autor';
 
 export const routes: Routes = [
 
@@ -29,6 +31,12 @@ export const routes: Routes = [
 
     // Registro de proveedor
     { path: 'registroProveedor', component: RegistroProveedor },
+
+    // CRUD Revista
+    { path: 'crudRevista', component: CrudRevista },
+
+    // CRUD Autor
+    { path: 'crudAutor', component: CrudAutorComponent },
 
 
 ];

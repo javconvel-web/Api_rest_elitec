@@ -1,0 +1,66 @@
+
+<h2 mat-dialog-title>REGISTRO DE AUTOR</h2>
+
+<mat-dialog-content>
+
+  <form [formGroup]="forms">
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Nombres</mat-label>
+      <input matInput formControlName="nombres">
+      <mat-error>Ingrese los nombres</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Apellidos</mat-label>
+      <input matInput formControlName="apellidos">
+      <mat-error>Ingrese los apellidos</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Fecha de nacimiento</mat-label>
+      <input matInput type="date" formControlName="fechaNacimiento">
+      <mat-error>Seleccione la fecha de nacimiento</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Teléfono</mat-label>
+      <input matInput formControlName="telefono">
+      <mat-error>Ingrese el teléfono</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>País</mat-label>
+      <mat-select formControlName="pais">
+        <mat-option value="-1">Seleccione país</mat-option>
+        <mat-option *ngFor="let p of listaPais" [value]="p.idPais">
+          {{ p.nombre }}
+        </mat-option>
+      </mat-select>
+      <mat-error>Seleccione un país</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Grado académico</mat-label>
+      <mat-select formControlName="grado">
+        <mat-option value="-1">Seleccione grado</mat-option>
+        <mat-option *ngFor="let g of listaGrado" [value]="g.idDataCatalogo">
+          {{ g.descripcion }}
+        </mat-option>
+      </mat-select>
+      <mat-error>Seleccione un grado</mat-error>
+    </mat-form-field>
+
+  </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+
+  <button mat-raised-button color="primary" 
+          (click)="registrarAutor()"
+          [disabled]="forms.invalid">
+    Registrar
+  </button>
+</mat-dialog-actions>

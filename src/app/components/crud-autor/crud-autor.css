@@ -1,0 +1,83 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px 36px;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+mat-toolbar {
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.form-consulta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-grid-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+.form-grid-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.btn-accion {
+  min-width: 150px;
+}
+
+.tabla-wrapper {
+  margin-top: 28px;
+}
+
+mat-table {
+  width: 100%;
+  overflow-x: auto;
+  background-color: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.mat-column-codigo {
+  max-width: 85px;
+}
+
+.mat-column-estado {
+  max-width: 110px;
+}
+
+.mat-column-acciones {
+  min-width: 155px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+mat-paginator {
+  width: 100%;
+  margin-top: 8px;
+  border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+  .form-grid-top,
+  .form-grid-bottom {
+    grid-template-columns: 1fr;
+  }
+}

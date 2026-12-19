@@ -1,0 +1,25 @@
+.container {
+  padding: 8px 12px 16px;
+  min-width: 480px;
+  max-width: 720px;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+mat-toolbar {
+  border-radius: 4px;
+}
+
+.mat-dialog-content {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  .container {
+    min-width: unset;
+    width: 100%;
+  }
+}

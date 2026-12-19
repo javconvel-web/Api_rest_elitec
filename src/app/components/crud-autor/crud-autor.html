@@ -1,0 +1,141 @@
+
+<div class="container">
+
+  <mat-toolbar color="primary">
+    <span>Consulta Autor</span>
+  </mat-toolbar>
+
+  <form [formGroup]="forms" class="form-consulta">
+
+    <div class="form-grid-top">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Nombres</mat-label>
+        <input matInput formControlName="nombres" placeholder="Ingresa los nombres">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Apellidos</mat-label>
+        <input matInput formControlName="apellidos" placeholder="Ingresa los apellidos">
+      </mat-form-field>
+    </div>
+
+    <div class="form-grid-bottom">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>País</mat-label>
+        <mat-select formControlName="pais">
+          <mat-option value="-1">[Seleccione]</mat-option>
+          <mat-option *ngFor="let aux of listaPais" [value]="aux.idPais">
+            {{ aux.nombre }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Grado</mat-label>
+        <mat-select formControlName="grado">
+          <mat-option value="-1">[Seleccione]</mat-option>
+          <mat-option *ngFor="let aux of listaGrado" [value]="aux.idDataCatalogo">
+            {{ aux.descripcion }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Estado</mat-label>
+        <mat-select formControlName="estado">
+          <mat-option value="-1">[Seleccione]</mat-option>
+          <mat-option value="1">Activo</mat-option>
+          <mat-option value="0">Inactivo</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="button"
+        (click)="consultaAutor()" class="btn-accion">
+        Filtrar
+      </button>
+
+      <button mat-raised-button color="primary" type="button"
+        (click)="openDialogRegistrar()" class="btn-accion">
+        Registrar
+      </button>
+    </div>
+
+  </form>
+
+  <div class="tabla-wrapper">
+
+    <mat-table #table class="mat-cell" [dataSource]="dataSource">
+
+      <ng-container matColumnDef="codigo">
+        <mat-header-cell *matHeaderCellDef>Código</mat-header-cell>
+        <mat-cell *matCellDef="let aux">{{ aux.idAutor }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="nombres">
+        <mat-header-cell *matHeaderCellDef>Nombres</mat-header-cell>
+        <mat-cell *matCellDef="let aux">{{ aux.nombres }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="apellidos">
+        <mat-header-cell *matHeaderCellDef>Apellidos</mat-header-cell>
+        <mat-cell *matCellDef="let aux">{{ aux.apellidos }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="fechaNacimiento">
+        <mat-header-cell *matHeaderCellDef>Fecha Nacimiento</mat-header-cell>
+        <mat-cell *matCellDef="let aux">{{ aux.fechaNacimiento | date:'dd/MM/yyyy' }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="telefono">
+        <mat-header-cell *matHeaderCellDef>Teléfono</mat-header-cell>
+        <mat-cell *matCellDef="let aux">{{ aux.telefono }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="pais">
+        <mat-header-cell *matHeaderCellDef>País</mat-header-cell>
+        <mat-cell *matCellDef="let aux">{{ aux.pais?.nombre }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="grado">
+        <mat-header-cell *matHeaderCellDef>Grado</mat-header-cell>
+        <mat-cell *matCellDef="let aux">{{ aux.grado?.descripcion }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="estado">
+        <mat-header-cell *matHeaderCellDef>Estado</mat-header-cell>
+        <mat-cell *matCellDef="let aux">{{ aux.estado == 0 ? 'Inactivo' : 'Activo' }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones">
+        <mat-header-cell *matHeaderCellDef>Acciones</mat-header-cell>
+        <mat-cell *matCellDef="let aux">
+
+          <mat-checkbox
+            [checked]="aux.estado == 1"
+            (change)="updateEstado(aux)"
+            aria-label="Cambiar estado">
+          </mat-checkbox>
+
+          <button mat-icon-button color="accent" (click)="openDialogActualizar(aux)">
+            <mat-icon>edit</mat-icon>
+          </button>
+
+          <button mat-icon-button color="accent" (click)="eliminaAutor(aux)">
+            <mat-icon>delete</mat-icon>
+          </button>
+
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let aux; columns: displayedColumns"></mat-row>
+
+    </mat-table>
+
+    <mat-paginator [pageSizeOptions]="[6, 8, 10]" showFirstLastButtons></mat-paginator>
+
+  </div>
+
+</div>

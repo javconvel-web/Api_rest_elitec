@@ -25,4 +25,8 @@ export class UtilService {
         return this.http.get<Datacatalogo[]>('http://localhost:8091/api/util/listaTipoProveedor');
    }
 
+   listaTipoLibroRevista(): Observable<Datacatalogo[]> {
+        return this.http.get<Datacatalogo[]>('http://localhost:8091/api/util/listaTipoLibroRevista');
+   }
+
 }

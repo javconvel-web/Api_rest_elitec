@@ -1,0 +1,91 @@
+<div class="container">
+  <form [formGroup]="forms">
+    <div class="mat-dialog-content">
+
+      <div class="row">
+        <mat-toolbar color="primary">
+          <span>Actualiza Revista</span>
+        </mat-toolbar>
+      </div>
+
+      <div class="row" style="margin-top: 30px;">
+        <div class="col-md-8">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Nombre</mat-label>
+            <input matInput formControlName="nombre" placeholder="Ingresa el nombre de la revista">
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Fecha de Creación</mat-label>
+            <input matInput type="date" formControlName="fechaCreacion">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Tipo de Revista</mat-label>
+            <mat-select formControlName="tipoRevista">
+              <mat-option value="-1">[Seleccione]</mat-option>
+              @for (aux of listaTipoRevista; track aux.idDataCatalogo) {
+                <mat-option [value]="aux.idDataCatalogo">
+                  {{ aux.descripcion }}
+                </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>País</mat-label>
+            <mat-select formControlName="pais">
+              <mat-option value="-1">[Seleccione]</mat-option>
+              @for (aux of listaPais; track aux.idPais) {
+                <mat-option [value]="aux.idPais">
+                  {{ aux.nombre }}
+                </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Estado</mat-label>
+            <mat-select formControlName="estado">
+              <mat-option value="-1">[Seleccione]</mat-option>
+              <mat-option value="1">Activo</mat-option>
+              <mat-option value="0">Inactivo</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 3%; margin-left: auto; margin-right: auto; max-width: fit-content;">
+        <div mat-dialog-actions style="display: flex; gap: 12px; justify-content: center;">
+          <button
+            mat-raised-button
+            type="button"
+            color="primary"
+            [disabled]="forms.invalid"
+            (click)="actualizarRevista()"
+          >
+            Actualiza
+          </button>
+          <button
+            mat-raised-button
+            type="button"
+            color="primary"
+            [mat-dialog-close]="2"
+          >
+            Salir
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>
